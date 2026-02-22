@@ -1,0 +1,201 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ── Background image (parallax layer) ───────────────────────
+   The image div is taller than 100vh so that the slow-moving
+   y transform never shows a gap above/below.                  */
+.hero-bg-image {
+    position: absolute;
+    inset: -25% 0;
+    /* extra room for parallax travel   */
+    background: url('/hero-bg.jpg') center center / cover no-repeat;
+    will-change: transform;
+    z-index: 0;
+}
+
+/* Deep gradient so text is legible over the image */
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom,
+            rgba(28, 14, 6, 0.55) 0%,
+            rgba(28, 14, 6, 0.40) 50%,
+            rgba(28, 14, 6, 0.65) 100%);
+    z-index: 1;
+}
+
+/* ── Content ─────────────────────────────────────────────── */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: calc(var(--nav-h) + 60px) 24px 80px;
+    max-width: 900px;
+    will-change: transform, opacity;
+}
+
+.hero-label {
+    display: inline-block;
+    font-family: var(--ff-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(201, 147, 58, 0.18);
+    padding: 9px 22px;
+    border-radius: 99px;
+    border: 1px solid rgba(201, 147, 58, 0.42);
+    margin-bottom: 30px;
+    backdrop-filter: blur(6px);
+}
+
+.hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.8rem, 8vw, 5.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    perspective: 800px;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-title-gold {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.hero-desc {
+    margin-top: 26px;
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.85;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 38px;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 36px;
+    border-radius: 99px;
+    font-family: var(--ff-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    background: var(--gold);
+    color: var(--dark);
+    box-shadow: 0 4px 24px rgba(201, 147, 58, 0.4);
+    letter-spacing: 0.03em;
+}
+
+.btn-hero-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(201, 147, 58, 0.5);
+}
+
+.btn-hero-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 34px;
+    border-radius: 99px;
+    font-family: var(--ff-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(6px);
+}
+
+.btn-hero-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ── Stats ───────────────────────────────────────────────── */
+.hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 64px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-num {
+    font-family: var(--ff-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* ── Scroll indicator ────────────────────────────────────── */
+.scroll-indicator {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+.scroll-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(232, 184, 109, 0.25);
+}
+
+.scroll-indicator span {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
