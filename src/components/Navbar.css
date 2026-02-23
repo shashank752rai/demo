@@ -144,6 +144,11 @@
 
 /* Mobile menu */
 .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 999;
     overflow: hidden;
     background: rgba(250, 246, 239, 0.97);
     border-top: 1px solid var(--beige);
@@ -151,6 +156,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 12px 20px 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .mobile-link {
@@ -165,6 +171,7 @@
     padding: 12px 8px;
     border-bottom: 1px solid var(--beige);
     transition: color 0.2s;
+    width: 100%;
 }
 
 .mobile-link:hover {

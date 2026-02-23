@@ -3,17 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion'
 import './Navbar.css'
 
 const links = [
-  { label: 'Home',         href: '#hero' },
-  { label: 'Menu',         href: '#menu' },
+  { label: 'Home', href: '#hero' },
+  { label: 'Menu', href: '#menu' },
   { label: 'Reservations', href: '#reservations' },
   { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact',      href: '#contact' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [active,   setActive]   = useState('#hero')
-  const [open,     setOpen]     = useState(false)
+  const [active, setActive] = useState('#hero')
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -24,8 +24,20 @@ export default function Navbar() {
   const handleNav = (href) => {
     setActive(href)
     setOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    }, 150)
   }
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => { document.body.style.overflow = '' }
+  }, [open])
 
   return (
     <motion.nav
